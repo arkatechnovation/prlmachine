@@ -1,5 +1,7 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import RecaptchaField from "../../components/RecaptchaField";
+import { scrollToHash } from "../../utils/hashScroll";
 
 const CatalogDownload = () => {
   const [showForm, setShowForm] = useState(false);
@@ -89,32 +91,62 @@ const CatalogDownload = () => {
 
   return (
     <div className="relative bg-gray-50">
-      <button
-        type="button"
-        className="fixed right-0 top-1/2 z-[1000] flex -translate-y-1/2 items-center gap-2 rounded-l-xl bg-gradient-to-r from-[#EB1C24] to-[#B01018] px-2 py-3 text-white shadow-xl transition-shadow hover:shadow-2xl [writing-mode:vertical-rl] md:px-3"
-        onClick={() => setShowForm(true)}
-      >
-        {/* Icon */}
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className="md:h-5 md:w-5 h-3 w-3"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
+      <div className="fixed right-0 top-1/2 z-[1000] flex -translate-y-1/2 flex-col items-end gap-2">
+        <Link
+          to="/contact-us#contact-form"
+          onClick={() => scrollToHash("#contact-form")}
+          aria-label="Go to enquiry form on Contact Us page"
+          title="Enquiry"
+          className="flex items-center gap-2 rounded-l-xl bg-gradient-to-r from-[#6D28D9] to-[#4C1D95] px-2 py-3 text-white shadow-xl transition-all hover:shadow-2xl hover:brightness-110 [writing-mode:vertical-rl] md:px-3"
         >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
-          />
-        </svg>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="md:h-5 md:w-5 h-3 w-3"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+            />
+          </svg>
+          <span className="tracking-wide font-semibold text-[10px] md:text-base">
+            Enquiry
+          </span>
+        </Link>
 
-        {/* Normal Horizontal Text */}
-        <span className="tracking-wide font-semibold text-[10px] md:text-base">
-          Download Catalog
-        </span>
-      </button>
+        <button
+          type="button"
+          className="flex items-center gap-2 rounded-l-xl bg-gradient-to-r from-[#EB1C24] to-[#B01018] px-2 py-3 text-white shadow-xl transition-shadow hover:shadow-2xl [writing-mode:vertical-rl] md:px-3"
+          onClick={() => setShowForm(true)}
+        >
+          {/* Icon */}
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="md:h-5 md:w-5 h-3 w-3"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+            />
+          </svg>
+
+          {/* Normal Horizontal Text */}
+          <span className="tracking-wide font-semibold text-[10px] md:text-base">
+            Download Catalog
+          </span>
+        </button>
+      </div>
 
       {/* Form Modal */}
       {showForm && !formSubmitted && (

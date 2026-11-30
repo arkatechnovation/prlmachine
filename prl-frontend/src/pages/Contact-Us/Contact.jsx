@@ -261,7 +261,10 @@ export default function ContactUsPage() {
           </div>
 
           {/* Contact Form */}
-          <div className="bg-white rounded-2xl shadow-xl p-8 border-t-4 border-violet-500">
+          <div
+            id="contact-form"
+            className="bg-white rounded-2xl shadow-xl p-8 border-t-4 border-violet-500"
+          >
             <h2 className="text-3xl font-bold text-gray-900 mb-6">
               Send us a Message
             </h2>

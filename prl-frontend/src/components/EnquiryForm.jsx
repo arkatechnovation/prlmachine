@@ -20,7 +20,7 @@ const EnquiryForm = ({ openAt }) => {
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsOpen(true);
-    }, openAt === undefined ? 7000 : Math.max(0, openAt - performance.now()));
+    }, openAt === undefined ? 17000 : Math.max(0, openAt - performance.now()));
     return () => clearTimeout(timer);
   }, [openAt]);
 

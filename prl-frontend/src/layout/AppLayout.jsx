@@ -4,9 +4,10 @@ import LazySection from "../components/LazySection";
 import Navbar from "../components/Navbar";
 import RouteSeo from "../common/seo/RouteSeo";
 import { scrollToHash } from "../utils/hashScroll";
-import ParidaRedLionChatbot from "../chatbot/Chatbot";
 import CatalogDownload from "../common/downloadcatelog/CatalogDownload";
 import SideButtons from "../common/Sidebaar/SideBar";
+import FloatingCallButton from "../components/FloatingCallButton";
+import FloatingWhatsAppButton from "../components/FloatingWhatsAppButton";
 
 const Footer = lazy(() => import("../components/Footer"));
 const GetQuoteModal = lazy(() => import("../common/GetAquote/Getaquote"));
@@ -60,7 +61,8 @@ const AppLayout = () => {
         </Suspense>
       )}
       <SideButtons />
-      <ParidaRedLionChatbot />
+      <FloatingCallButton />
+      <FloatingWhatsAppButton />
       <CatalogDownload />
 
       <main id="main-content" className="min-w-0 max-w-full overflow-x-clip md:overflow-x-visible">

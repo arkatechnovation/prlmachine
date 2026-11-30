@@ -19,8 +19,8 @@ const HomeEnquiry = () => {
   const [openAt, setOpenAt] = useState(null);
 
   useEffect(() => {
-    const deadline = performance.now() + 7000;
-    const timer = window.setTimeout(() => setOpenAt(deadline), 5500);
+    const deadline = performance.now() + 17000;
+    const timer = window.setTimeout(() => setOpenAt(deadline), 15500);
     return () => window.clearTimeout(timer);
   }, []);
 
