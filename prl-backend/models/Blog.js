@@ -6,6 +6,15 @@ const blogSchema = new mongoose.Schema({
   slug: { type: String, unique: true }, 
   excerpt: { type: String, required: true },
   content: { type: String, required: true }, // HTML content
+  // Native Tiptap document preserves marks, attributes and node structure on edit.
+  contentJson: {
+    type: mongoose.Schema.Types.Mixed,
+    default: null,
+    validate: {
+      validator: (value) => value === null || (value.type === "doc" && Array.isArray(value.content)),
+      message: "Invalid editor document",
+    },
+  },
   date: { type: Date, required: true },
   author: { type: String, required: true },
   image: { type: String },

@@ -1,4 +1,5 @@
 import { getImageUrl as resolveImageUrl } from "../../utils/imageUrl";
+import "../../styles/blog-content.css";
 import { useParams, Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { ToastContainer, toast } from "react-toastify";
@@ -124,7 +125,7 @@ const BlogDetails = () => {
                 </div>
               </div>
               <div
-                className="prose max-w-none mb-6"
+                className="blog-content max-w-none mb-6"
                 dangerouslySetInnerHTML={{ __html: blog.content }}
               />
               <div className="pt-4 border-t border-gray-200">

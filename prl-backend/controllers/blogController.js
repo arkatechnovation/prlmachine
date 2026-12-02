@@ -1,6 +1,15 @@
 const mongoose = require("mongoose");
 const Blog = require("../models/Blog");
 
+const parseEditorDocument = (value) => {
+  if (value === undefined || value === null || value === "") return null;
+  const document = typeof value === "string" ? JSON.parse(value) : value;
+  if (!document || document.type !== "doc" || !Array.isArray(document.content)) {
+    throw new Error("Invalid editor document");
+  }
+  return document;
+};
+
 // ✅ 1. Get all blogs
 exports.getBlogs = async (req, res) => {
   try {
@@ -65,6 +74,7 @@ exports.createBlog = async (req, res) => {
       title,
       excerpt,
       content,
+      contentJson: parseEditorDocument(req.body.contentJson),
       date: date || new Date(),
       author,
       image: imagePath,
@@ -91,6 +101,12 @@ exports.updateBlog = async (req, res) => {
     }
 
     let updateData = { ...req.body };
+    if (Object.prototype.hasOwnProperty.call(req.body, "contentJson")) {
+      updateData.contentJson = parseEditorDocument(req.body.contentJson);
+    } else if (Object.prototype.hasOwnProperty.call(req.body, "content")) {
+      // HTML-only clients must not leave an outdated editor document behind.
+      updateData.contentJson = null;
+    }
     if (req.file) {
       updateData.image = req.file.filename;
     }
@@ -107,6 +123,7 @@ exports.updateBlog = async (req, res) => {
 
     const updatedBlog = await Blog.findByIdAndUpdate(id, updateData, {
       new: true,
+      runValidators: true,
     });
 
     if (!updatedBlog) {

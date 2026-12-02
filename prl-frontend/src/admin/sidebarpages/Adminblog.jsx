@@ -1,5 +1,6 @@
 import { getImageUrl as resolveImageUrl } from "../../utils/imageUrl";
 import React, { useState, useEffect } from "react";
+import BlogEditor from "./BlogEditor";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -46,6 +47,7 @@ const AdminBlog = () => {
     title: "",
     excerpt: "",
     content: "",
+    contentJson: null,
     date: "",
     author: "",
     image: "",
@@ -113,6 +115,7 @@ const AdminBlog = () => {
       title: "",
       excerpt: "",
       content: "",
+      contentJson: null,
       date: "",
       author: "",
       image: "",
@@ -126,13 +129,17 @@ const AdminBlog = () => {
 
   // 🔹 ADD BLOG (FormData with Slug support)
   const addBlog = async () => {
-    if (!newBlog.title || !newBlog.excerpt) {
-      toast.error("Title and Excerpt are required!");
+    if (!newBlog.title || !newBlog.excerpt || !newBlog.content || !newBlog.author || !newBlog.category) {
+      toast.error("Title, excerpt, content, author and category are required!");
       return;
     }
     setIsLoading(true);
     const formData = new FormData();
-    Object.keys(newBlog).forEach((key) => formData.append(key, newBlog[key]));
+    Object.keys(newBlog).forEach((key) => {
+      if (key === "contentJson") {
+        if (newBlog[key]) formData.append(key, JSON.stringify(newBlog[key]));
+      } else formData.append(key, newBlog[key]);
+    });
     if (imageFile) formData.append("image", imageFile);
 
     try {
@@ -168,12 +175,17 @@ const AdminBlog = () => {
 
   // 🔹 SAVE EDIT
   const saveEdit = async () => {
+    if (!newBlog.title || !newBlog.excerpt || !newBlog.content || !newBlog.author || !newBlog.category) {
+      toast.error("Title, excerpt, content, author and category are required!");
+      return;
+    }
     setIsLoading(true);
     const formData = new FormData();
     // FormData update
     formData.append("title", newBlog.title);
     formData.append("excerpt", newBlog.excerpt);
     formData.append("content", newBlog.content);
+    if (newBlog.contentJson) formData.append("contentJson", JSON.stringify(newBlog.contentJson));
     formData.append("category", newBlog.category);
     formData.append("author", newBlog.author);
     formData.append("date", newBlog.date);
@@ -299,13 +311,15 @@ const AdminBlog = () => {
                 placeholder="Excerpt *"
                 className="md:col-span-2 border-2 p-3 rounded-lg h-24 focus:ring-2 focus:ring-violet-500 outline-none"
               ></textarea>
-              <textarea
-                name="content"
+              <BlogEditor
+                key={isEditing || "new"}
                 value={newBlog.content}
-                onChange={handleChange}
-                placeholder="HTML Content"
-                className="md:col-span-2 border-2 p-3 rounded-lg h-40 focus:ring-2 focus:ring-violet-500 outline-none"
-              ></textarea>
+                document={newBlog.contentJson}
+                disabled={isLoading}
+                onChange={(html, json, empty) => setNewBlog(previous => ({
+                  ...previous, content: empty ? "" : html, contentJson: json,
+                }))}
+              />
             </div>
 
             <div className="flex gap-3">
