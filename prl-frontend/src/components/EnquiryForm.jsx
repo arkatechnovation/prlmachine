@@ -15,7 +15,7 @@ const EnquiryForm = ({ openAt }) => {
   });
 
   // WhatsApp Number (Apna number yaha change karein - bina '+' ke)
-  const whatsappNumber = "919650508381";
+  const whatsappNumber = "919310255063";
 
   useEffect(() => {
     const timer = setTimeout(() => {

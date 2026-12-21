@@ -1,6 +1,6 @@
 import React from "react";
 
-const WHATSAPP_NUMBER = "919650508381";
+const WHATSAPP_NUMBER = "919310255063";
 const WHATSAPP_MESSAGE = encodeURIComponent(
   "Hi, I'm interested in Parida Red Lion machines and would like to know more."
 );
