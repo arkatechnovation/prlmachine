@@ -1,8 +1,8 @@
 import React from "react";
 import { Phone } from "lucide-react";
 
-const PHONE_NUMBER = "+919310255063";
-const DISPLAY_PHONE = "+91 9310255063";
+const PHONE_NUMBER = "+919650508381";
+const DISPLAY_PHONE = "+91 9650508381";
 
 const FloatingCallButton = () => {
   return (
