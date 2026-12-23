@@ -13,7 +13,7 @@ exports.getAllTestimonials = async (req, res) => {
 // 2. Save Testimonial
 exports.saveTestimonial = async (req, res) => {
   try {
-    const testimonialData = { ...req.body };
+    const testimonialData = { ...req.body, showWritten: !req.body.video?.trim() };
     // Agar image middleware se aayi hai toh sirf filename save karein
     if (req.file) {
       testimonialData.image = req.file.filename;

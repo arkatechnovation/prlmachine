@@ -2,6 +2,8 @@ import { getImageUrl as resolveImageUrl } from "../../utils/imageUrl";
 import React, { useState, useEffect, useRef } from "react";
 import axios from "axios";
 
+const defaultLogo = "/assets/logo/new-final-logo.png";
+
 const TestimonialSlider = () => {
   // 🔹 States
   const [testimonials, setTestimonials] = useState([]);
@@ -92,11 +94,12 @@ const TestimonialSlider = () => {
     return () => window.removeEventListener("resize", updateItemsPerSlide);
   }, []);
 
+  const writtenReviews = testimonials.filter((t) => t?.showWritten === true);
   const videoTestimonials = testimonials.filter(
     (t) => typeof t?.video === "string" && t.video.trim() !== "",
   );
   const getActiveList = () =>
-    activeTab === "written" ? testimonials : videoTestimonials;
+    activeTab === "written" ? writtenReviews : videoTestimonials;
   const length = Math.ceil(getActiveList().length / itemsPerSlide);
 
   const handleSlideChange = (newIndex) => {
@@ -131,8 +134,6 @@ const TestimonialSlider = () => {
         Loading Testimonials...
       </div>
     );
-
-  if (!testimonials || testimonials.length === 0) return null;
 
   const currentItems = getActiveList().slice(
     current * itemsPerSlide,
@@ -258,8 +259,8 @@ const TestimonialSlider = () => {
           >
             {currentItems.map((testimonial) => (
               <div
-                key={testimonial._id || testimonial.id}
-                className={`${activeTab === "written" ? "bg-white" : "bg-gray-800"} rounded-3xl shadow-2xl p-8 h-full transition-all hover:shadow-red-900/20 border border-white/5 flex flex-col`}
+                key={testimonial._id || testimonial.id || testimonial.name}
+                className={`${activeTab === "written" ? "bg-white min-h-[360px]" : "bg-gray-800"} rounded-3xl shadow-2xl p-8 h-full transition-all hover:shadow-red-900/20 border border-white/5 flex flex-col`}
               >
                 <div className="flex-grow">
                   {activeTab === "written" ? (
@@ -286,7 +287,21 @@ const TestimonialSlider = () => {
                 </div>
 
                 <div className="flex items-center mt-6 pt-6 border-t border-gray-100/10">
-                  <img
+                  {activeTab === "written" && (
+                    <img
+                      src={resolveImageUrl(testimonial.image, { fallback: defaultLogo })}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="w-14 h-14 shrink-0 rounded-2xl object-contain bg-white mr-4 border-2 border-red-500 shadow-lg"
+                      onError={({ currentTarget }) => {
+                        if (currentTarget.getAttribute("src") !== defaultLogo) {
+                          currentTarget.src = defaultLogo;
+                        }
+                      }}
+                    />
+                  )}
+                  {activeTab === "video" && <img
                     src={getFullImgPath(testimonial.image)}
                     alt={testimonial.name}
                     loading="lazy"
@@ -295,17 +310,22 @@ const TestimonialSlider = () => {
                     onError={(e) => {
                       e.target.src = "https://via.placeholder.com/60";
                     }}
-                  />
+                  />}
                   <div className="min-w-0">
                     <h3
                       className={`font-bold text-lg truncate ${activeTab === "written" ? "text-gray-900" : "text-white"}`}
                     >
                       {testimonial.name}
                     </h3>
-                    <p className="text-red-600 text-xs font-bold uppercase tracking-widest">
+                    {(activeTab === "video" || testimonial.role) && <p className="text-red-600 text-xs font-bold uppercase tracking-widest">
                       {testimonial.role}
-                    </p>
-                    <div className="flex mt-1">
+                    </p>}
+                    <div
+                      className="flex mt-1"
+                      role="img"
+                      aria-label={testimonial.rating == null ? "Rating unavailable" : `${testimonial.rating} out of 5 stars`}
+                      title={testimonial.rating == null ? "Rating unavailable" : undefined}
+                    >
                       {[...Array(5)].map((_, i) => (
                         <StarIcon key={i} filled={i < testimonial.rating} />
                       ))}

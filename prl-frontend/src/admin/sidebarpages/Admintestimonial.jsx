@@ -1,7 +1,6 @@
 import { getImageUrl as resolveImageUrl } from "../../utils/imageUrl";
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import RecaptchaField from "../../components/RecaptchaField";
 
 export default function TestimonialManager() {
   // 🔹 States
@@ -28,7 +27,6 @@ export default function TestimonialManager() {
   const [isSaved, setIsSaved] = useState(false);
   const [error, setError] = useState("");
   const [uploading, setUploading] = useState(false);
-  const [recaptchaToken, setRecaptchaToken] = useState("");
 
   // 🔹 API URLs Setup (Production Optimized)
   const BASE_URL = import.meta.env.VITE_API_BASE_URL;
@@ -112,15 +110,10 @@ export default function TestimonialManager() {
   const handleTestimonialSubmit = async (e) => {
     e.preventDefault();
     try {
-      const payload = {
-        ...formData,
-        recaptchaToken,
-        "g-recaptcha-response": recaptchaToken,
-      };
       if (editId) {
-        await axios.put(`${TESTIMONIAL_API}/${editId}`, payload);
+        await axios.put(`${TESTIMONIAL_API}/${editId}`, formData);
       } else {
-        await axios.post(TESTIMONIAL_API, payload);
+        await axios.post(TESTIMONIAL_API, formData);
       }
       resetForm();
       fetchInitialData();
@@ -165,7 +158,6 @@ export default function TestimonialManager() {
     setEditId(null);
     setEditingSection(null);
     setError("");
-    setRecaptchaToken("");
   };
 
   const openEdit = (item) => {
@@ -174,7 +166,7 @@ export default function TestimonialManager() {
       role: item.role || "",
       company: item.company || "",
       content: item.content || "",
-      rating: item.rating || 5,
+      rating: item.rating ?? "",
       image: item.image || "",
       video: item.video || "",
     });
@@ -273,7 +265,7 @@ export default function TestimonialManager() {
                           {item.name}
                         </h4>
                         <p className="text-sm text-red-600 font-medium">
-                          {item.role} at {item.company}
+                          {[item.role, item.company].filter(Boolean).join(" at ")}
                         </p>
                       </div>
                       <div className="flex gap-2">
@@ -296,7 +288,7 @@ export default function TestimonialManager() {
                     </p>
                     <div className="mt-2 text-yellow-400">
                       {"★".repeat(item.rating)}
-                      {"☆".repeat(5 - item.rating)}
+                      {item.rating != null && "☆".repeat(5 - item.rating)}
                     </div>
                   </div>
                 </div>
@@ -373,7 +365,6 @@ export default function TestimonialManager() {
                           setFormData({ ...formData, role: e.target.value })
                         }
                         className="p-3 border rounded-xl focus:ring-2 focus:ring-red-500 outline-none"
-                        required
                       />
                       <input
                         type="text"
@@ -383,7 +374,6 @@ export default function TestimonialManager() {
                           setFormData({ ...formData, company: e.target.value })
                         }
                         className="p-3 border rounded-xl focus:ring-2 focus:ring-red-500 outline-none"
-                        required
                       />
                     </div>
 
@@ -429,10 +419,8 @@ export default function TestimonialManager() {
                       </div>
                     </div>
 
-                    <RecaptchaField onChange={setRecaptchaToken} />
                     <button
                       type="submit"
-                      disabled={!recaptchaToken}
                       className="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-xl font-bold shadow-lg transition-all active:scale-[0.98]"
                     >
                       {editId ? "Update Review" : "Save Testimonial"}
